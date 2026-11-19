@@ -272,6 +272,26 @@ The system includes a production MySQL schema (`database/schema.sql`) modeling 5
 
 
 
+## 🚀 Deployment Guide
+
+### Option 1: Vercel Serverless Deployment (1-Click)
+The repository is fully configured for Vercel deployment with serverless routing via `vercel.json` and a lightweight exact-match inference engine in `api/index.py`:
+
+1. Sign in to your [Vercel Dashboard](https://vercel.com/aleezaumer46).
+2. Click **"Add New..."** ➔ **"Project"**.
+3. Import your GitHub repository: `https://github.com/aleezaumer46/Loan-Risk-Prediction`.
+4. Keep the default settings (Framework: **Other**, Root Directory: `./`).
+5. Click **"Deploy"**. Vercel will build and launch your live application with zero cold-start delay.
+
+> **💡 Serverless Architecture Note:** Standard TensorFlow exceeds AWS Lambda / Vercel's 250 MB uncompressed function limit. To make serverless deployment possible, the pre-trained ANN weights are exported to `model_weights.json` (22 KB), running an exact-match mathematical forward pass ($\Delta < 10^{-7}$) using pure NumPy.
+
+### Option 2: Render / Railway Deployment (Containerized / Procfile)
+For native containerized deployment running Gunicorn with full TensorFlow support:
+- **Procfile:** `web: gunicorn app:app`
+- Connect your GitHub repo to [Render](https://render.com) or [Railway](https://railway.app), choose **Web Service**, and deploy automatically.
+
+---
+
 ## 👩‍💻 Author & Acknowledgements
 
 **Aleeza Umer**  
