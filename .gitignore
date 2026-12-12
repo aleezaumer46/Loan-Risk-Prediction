@@ -9,3 +9,9 @@ venv/
 
 .pytest_cache/
 
+
+documentation/
+docs/
+
+test_results_10_customers.json
+

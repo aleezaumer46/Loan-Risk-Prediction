@@ -34,7 +34,7 @@ Even though all three sit around ~87.7% accuracy, Model A basically predicts non
 - `app.py` & `templates/index.html` — Flask web UI (uses Keras locally, or falls back to `model_weights.json` via NumPy)
 - `fastapi_app.py` — FastAPI REST service (`/health`, `/metadata`, `/predict`, `/predict/batch`, Swagger UI at `/docs`)
 - `api/index.py` & `vercel.json` — Lightweight Vercel serverless setup using `model_weights.json`, `scaler_params.json`, and `encoder_mappings.json`
-- `test_customers.py` — 10-customer empirical test suite saving results to `documentation/test_results_10_customers.json`
+- `test_customers.py` — 10-customer empirical test suite
 - `database/schema.sql` — MySQL schema for applicants, loan requests, prediction logs, and underwriting decisions
 - `tests/test_api.py` — Automated pytest checks for Flask, Vercel, and FastAPI endpoints
 

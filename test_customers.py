@@ -250,15 +250,12 @@ def run_tests():
         print(f"Prediction: {prediction} | Default Probability: {risk_pct}% | Confidence: {confidence}%")
         print(f"Financial Reasoning: {explanation}")
 
-    # Ensure documentation directory exists
-    os.makedirs("documentation", exist_ok=True)
-
     # Save to JSON
-    with open("documentation/test_results_10_customers.json", "w", encoding="utf-8") as f:
+    with open("test_results_10_customers.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
 
     print("\n" + "=" * 80)
-    print("All 10 customer test cases processed successfully. Results saved to documentation/test_results_10_customers.json")
+    print("All 10 customer test cases processed successfully. Results saved to test_results_10_customers.json")
     print("=" * 80)
 
 
