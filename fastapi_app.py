@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import os
 import joblib
 import numpy as np
@@ -5,26 +6,8 @@ import pandas as pd
 from typing import List, Literal, Optional
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from tensorflow.keras.models import load_model
-
-# Initialize FastAPI application
-app = FastAPI(
-    title="Intelligent Loan Risk Prediction API",
-    description="Production-ready RESTful API for real-time bank loan risk classification using an Artificial Neural Network (ANN).",
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
-)
-
-# Enable CORS for cross-origin integration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # Global variables for model and preprocessors
 MODEL_PATH = "loan_risk_ann.keras"
@@ -66,28 +49,49 @@ def load_artifacts():
         }
 
 
-@app.on_event("startup")
-def startup_event():
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
     load_artifacts()
+    yield
+
+
+# Initialize FastAPI application
+app = FastAPI(
+    title="Intelligent Loan Risk Prediction API",
+    description="Production-ready RESTful API for real-time bank loan risk classification using an Artificial Neural Network (ANN).",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    lifespan=lifespan,
+)
+
+# Enable CORS for cross-origin integration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # --- Pydantic Data Models ---
 class LoanApplicant(BaseModel):
-    Income: int = Field(..., ge=0, description="Annual income of the applicant in local currency (e.g., INR)", example=1303834)
-    Age: int = Field(..., ge=18, le=100, description="Applicant age in years", example=23)
-    Experience: int = Field(..., ge=0, le=60, description="Total professional work experience in years", example=3)
-    Married_Single: Literal["single", "married"] = Field(..., alias="Married/Single", description="Marital status ('single' or 'married')", example="single")
-    House_Ownership: Literal["owned", "rented", "norent_noown"] = Field(..., description="House ownership status", example="rented")
-    Car_Ownership: Literal["yes", "no"] = Field(..., description="Car ownership status ('yes' or 'no')", example="no")
-    Profession: str = Field(..., description="Applicant profession", example="Mechanical_engineer")
-    CITY: str = Field(..., description="City of residence", example="Rewa")
-    STATE: str = Field(..., description="State of residence", example="Madhya_Pradesh")
-    CURRENT_JOB_YRS: int = Field(..., ge=0, le=50, description="Years in current job", example=3)
-    CURRENT_HOUSE_YRS: int = Field(..., ge=0, le=50, description="Years in current house", example=13)
+    Income: int = Field(..., ge=0, description="Annual income of the applicant in local currency (e.g., INR)")
+    Age: int = Field(..., ge=18, le=100, description="Applicant age in years")
+    Experience: int = Field(..., ge=0, le=60, description="Total professional work experience in years")
+    Married_Single: Literal["single", "married"] = Field(..., alias="Married/Single", description="Marital status ('single' or 'married')")
+    House_Ownership: Literal["owned", "rented", "norent_noown"] = Field(..., description="House ownership status")
+    Car_Ownership: Literal["yes", "no"] = Field(..., description="Car ownership status ('yes' or 'no')")
+    Profession: str = Field(..., description="Applicant profession")
+    CITY: str = Field(..., description="City of residence")
+    STATE: str = Field(..., description="State of residence")
+    CURRENT_JOB_YRS: int = Field(..., ge=0, le=50, description="Years in current job")
+    CURRENT_HOUSE_YRS: int = Field(..., ge=0, le=50, description="Years in current house")
 
-    class Config:
-        populate_by_name = True
-        json_schema_extra = {
+    model_config = ConfigDict(
+        populate_by_name=True,
+        json_schema_extra={
             "example": {
                 "Income": 1303834,
                 "Age": 23,
@@ -101,7 +105,8 @@ class LoanApplicant(BaseModel):
                 "CURRENT_JOB_YRS": 3,
                 "CURRENT_HOUSE_YRS": 13
             }
-        }
+        },
+    )
 
 
 class PredictionResult(BaseModel):
@@ -159,7 +164,7 @@ def process_applicant(applicant: LoanApplicant) -> PredictionResult:
         encoder = label_encoders[col]
         if val not in encoder.classes_:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=422,
                 detail=f"Unknown category '{val}' for feature '{col}'. Valid values are available at /metadata endpoint."
             )
         df_row[col] = encoder.transform(df_row[col])
