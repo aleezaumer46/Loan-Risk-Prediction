@@ -17,6 +17,24 @@ Trained on **252,000 real-world banking records**, the system implements a 3-lay
 
 ---
 
+## 📸 Screenshots & Model Evaluation
+
+### Flask Web Application — Applicant Assessment & Prediction
+| Applicant Assessment Form | Live Risk Prediction & Recommendation |
+| :---: | :---: |
+| ![Loan Risk Assessment Form](images/home.png) | ![Loan Risk Prediction Result](images/prediction.png) |
+
+### Exploratory Analysis & Model Performance
+| Model Architecture Benchmark | ROC Curve |
+| :---: | :---: |
+| ![Models Comparison](images/models_comparison.png) | ![ROC Curve](images/roc_curve.png) |
+
+| Confusion Matrix | Feature Correlation Heatmap |
+| :---: | :---: |
+| ![Confusion Matrix](images/confusion_matrix.png) | ![Correlation Matrix](images/correlation_matrix.png) |
+
+---
+
 ## 🚀 Key Features
 
 - **Deep Neural Network Classifier:** 3-layer feedforward ANN with ReLU and Sigmoid activations.
@@ -149,7 +167,7 @@ Loan-Risk-Prediction/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/AleezaUmer/Loan-Risk-Prediction.git
+git clone https://github.com/aleezaumer46/Loan-Risk-Prediction.git
 cd Loan-Risk-Prediction
 ```
 
@@ -224,9 +242,10 @@ Interactive API documentation:
 
 ## 🧪 Phase 13: 10 Customer Empirical Test Suite
 
-To run the automated empirical test suite:
+To run the automated empirical test suite and API tests:
 ```bash
 python test_customers.py
+pytest -v
 ```
 
 | ID | Profile Summary | Income (₹) | Age | Prediction | Prob | Action |
@@ -296,7 +315,7 @@ For native containerized deployment running Gunicorn with full TensorFlow suppor
 
 **Aleeza Umer**  
 *Bachelor of Science in Artificial Intelligence (BSAI)*  
-GitHub: [@AleezaUmer](https://github.com/AleezaUmer) &bull; Repository: [Loan-Risk-Prediction](https://github.com/AleezaUmer/Loan-Risk-Prediction)
+GitHub: [@aleezaumer46](https://github.com/aleezaumer46) &bull; Repository: [Loan-Risk-Prediction](https://github.com/aleezaumer46/Loan-Risk-Prediction)
 
 ---
 
