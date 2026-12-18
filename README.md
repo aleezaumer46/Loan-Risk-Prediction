@@ -1,6 +1,6 @@
 # Loan Risk Prediction (Deep Learning ANN)
 
-A bank loan default risk prediction system trained on **252,000 applicant records** (`Loan Prediction.csv`). It uses a 3-layer **Artificial Neural Network (Keras/TensorFlow)** with a pre-fitted `StandardScaler` and `LabelEncoder` pipeline, served through both a **Flask** web interface and a **FastAPI** REST API (plus a pure-NumPy weight forward pass in `api/index.py` so it can deploy cleanly on Vercel).
+A bank loan default risk prediction system trained on **252,000 applicant records** (`Loan Prediction.csv`). It uses a 3-layer **Artificial Neural Network (Keras/TensorFlow)** with a pre-fitted `StandardScaler` and `LabelEncoder` pipeline, served locally through both a **Flask** web interface and a **FastAPI** REST API.
 
 ## Screenshots & Model Results
 
@@ -33,10 +33,9 @@ Even though all three sit around ~87.7% accuracy, Model A basically predicts non
 - `Loan_Risk_Prediction.ipynb` — Full 15-phase notebook (EDA, preprocessing, ANN training, evaluation, and exports)
 - `app.py` & `templates/index.html` — Flask web UI (uses Keras locally, or falls back to `model_weights.json` via NumPy)
 - `fastapi_app.py` — FastAPI REST service (`/health`, `/metadata`, `/predict`, `/predict/batch`, Swagger UI at `/docs`)
-- `api/index.py` & `vercel.json` — Lightweight Vercel serverless setup using `model_weights.json`, `scaler_params.json`, and `encoder_mappings.json`
 - `test_customers.py` — 10-customer empirical test suite
 - `database/schema.sql` — MySQL schema for applicants, loan requests, prediction logs, and underwriting decisions
-- `tests/test_api.py` — Automated pytest checks for Flask, Vercel, and FastAPI endpoints
+- `tests/test_api.py` — Automated pytest checks for Flask and FastAPI endpoints
 
 ## Running locally
 

@@ -1,6 +1,5 @@
 from fastapi.testclient import TestClient
 
-from api.index import app as vercel_app
 from app import app as flask_app
 from fastapi_app import app as fastapi_app
 
@@ -34,8 +33,8 @@ HIGH_RISK_APPLICANT = {
 }
 
 
-def test_flask_and_vercel_apps():
-    for app_obj in (flask_app, vercel_app):
+def test_flask_app():
+    for app_obj in (flask_app,):
         client = app_obj.test_client()
         home_resp = client.get("/")
         assert home_resp.status_code == 200
